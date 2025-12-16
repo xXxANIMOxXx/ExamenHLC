@@ -1,0 +1,12 @@
+FROM jiahaolin69/nginx
+
+ARG PROYECTO
+USER root
+
+WORKDIR /root/admin/base/portfolio
+COPY ${PROYECTO} /usr/share/nginx/html
+COPY ${PROYECTO} /var/www/html
+COPY ${SCRIPT} /root/admin/base/portfolio/start.sh
+RUN chmod +x /root/admin/base/portfolio/start.sh
+
+ENTRYPOINT [ "/root/admin/base/portfolio/start.sh" ]
